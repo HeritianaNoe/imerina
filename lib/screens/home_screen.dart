@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../widgets/merina_backdrop.dart';
+import '../widgets/merina_ui.dart';
 import 'quiz_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -8,120 +9,222 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final isSmall = size.height < 700;
+    final Responsive r = Responsive.of(context);
+    final bool wide = r.wide;
+    final bool compact = r.compact;
+    final bool isSmall = r.size.height < 700;
     final int totalQuestions = kTotalStages * kQuestionsPerStage;
+
+    final Widget facts = Row(
+      children: [
+        Expanded(child: _Fact(value: '$kTotalStages', label: 'DINGANA', compact: compact)),
+        const SizedBox(width: 8),
+        Expanded(
+            child: _Fact(
+                value: '$totalQuestions', label: 'FANONTANIANA', compact: compact)),
+        const SizedBox(width: 8),
+        Expanded(
+            child: _Fact(
+                value: formatMmSs(kQuestionDurationSeconds),
+                label: 'ISAKY NY IRAY',
+                compact: compact)),
+      ],
+    );
+
+    final Widget startButton = Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        const MerinaShield(width: 30),
+        const SizedBox(width: 12),
+        Expanded(
+          child: CrimsonButton(
+            label: 'MANOMBOKA NY QUIZ',
+            expand: true,
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const QuizScreen()),
+              );
+            },
+          ),
+        ),
+        const SizedBox(width: 12),
+        const MerinaShield(width: 30),
+      ],
+    );
+
+    final Widget version = Center(
+      child: Text(
+        'Version 1.0.0',
+        style: kBody(
+          size: 14,
+          italic: true,
+          color: kCream.withValues(alpha: 0.55),
+        ),
+      ),
+    );
+
+    // ---------- Paysage : blason + titre à gauche, infos + bouton à droite ----------
+    final Widget wideLayout = Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          flex: 5,
+          child: CarvedFrame(
+            compact: compact,
+            padding: EdgeInsets.fromLTRB(
+                22, compact ? 10 : 20, 22, compact ? 12 : 22),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ZebuCrest(width: compact ? 150 : 230),
+                SizedBox(height: compact ? 4 : 12),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'QUIZ IMERINA',
+                    textAlign: TextAlign.center,
+                    style: kDisplay(
+                      size: compact ? 34 : 50,
+                      color: kCrimson,
+                      height: 1.05,
+                      spacing: 2,
+                    ).copyWith(
+                      shadows: [
+                        Shadow(
+                          color: kGoldDeep.withValues(alpha: 0.45),
+                          offset: const Offset(0, 2),
+                          blurRadius: 2,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: compact ? 4 : 10),
+                const LambaDivider(),
+                SizedBox(height: compact ? 4 : 10),
+                Text(
+                  "Fantaro ny tantaran'ny Fanjakana Merina",
+                  textAlign: TextAlign.center,
+                  style: kBody(
+                    size: compact ? 18 : 23,
+                    italic: true,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(width: compact ? 18 : 30),
+        Expanded(
+          flex: 4,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: RibbonBanner(
+                  text: 'TANTARA MERINA',
+                  fontSize: compact ? 13 : 15,
+                  compact: compact,
+                ),
+              ),
+              SizedBox(height: compact ? 12 : 22),
+              facts,
+              SizedBox(height: compact ? 14 : 26),
+              startButton,
+              SizedBox(height: compact ? 8 : 14),
+              version,
+            ],
+          ),
+        ),
+      ],
+    );
+
+    // ---------- Portrait ----------
+    final Widget tallLayout = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Center(
+          child: RibbonBanner(text: 'TANTARA MERINA', fontSize: 15),
+        ),
+        SizedBox(height: isSmall ? 14 : 20),
+        CarvedFrame(
+          padding: EdgeInsets.fromLTRB(
+              22, isSmall ? 14 : 20, 22, isSmall ? 16 : 22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ZebuCrest(width: isSmall ? 200 : 240),
+              SizedBox(height: isSmall ? 8 : 14),
+              Text(
+                'QUIZ\nIMERINA',
+                textAlign: TextAlign.center,
+                style: kDisplay(
+                  size: isSmall ? 38 : 46,
+                  color: kCrimson,
+                  height: 1.05,
+                  spacing: 2,
+                ).copyWith(
+                  shadows: [
+                    Shadow(
+                      color: kGoldDeep.withValues(alpha: 0.45),
+                      offset: const Offset(0, 2),
+                      blurRadius: 2,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              const LambaDivider(),
+              const SizedBox(height: 10),
+              Text(
+                "Fantaro ny tantaran'ny Fanjakana Merina",
+                textAlign: TextAlign.center,
+                style: kBody(
+                  size: isSmall ? 19 : 22,
+                  italic: true,
+                  weight: FontWeight.w600,
+                  height: 1.2,
+                ),
+              ),
+              SizedBox(height: isSmall ? 14 : 20),
+              facts,
+            ],
+          ),
+        ),
+        SizedBox(height: isSmall ? 18 : 26),
+        startButton,
+        const SizedBox(height: 14),
+        version,
+      ],
+    );
 
     return Scaffold(
       body: MerinaBackdrop(
         child: SafeArea(
           child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 700),
-                curve: Curves.easeOutCubic,
-                builder: (context, t, child) => Opacity(
-                  opacity: t,
-                  child: Transform.translate(
-                    offset: Offset(0, (1 - t) * 14),
-                    child: child,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: r.size.width > 1000 ? 0 : (compact ? 14 : 18),
+                vertical: compact ? 8 : 16,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: wide ? 1000 : 500),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(milliseconds: 800),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, t, child) => Opacity(
+                    opacity: t,
+                    child: Transform.translate(
+                      offset: Offset(0, (1 - t) * 18),
+                      child: child,
+                    ),
                   ),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    size.width > 500 ? 0 : 28,
-                    4,
-                    size.width > 500 ? 0 : 28,
-                    24,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Spacer(flex: 2),
-                      const _Emblem(),
-                      SizedBox(height: isSmall ? 24 : 36),
-                      Text(
-                        'Quiz\nImerina',
-                        style: kDisplay(
-                          size: isSmall ? 52 : 64,
-                          height: 1.02,
-                          spacing: -0.5,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 340),
-                        child: Text(
-                          "Fantaro ny tantaran'ny Fanjakana Merina",
-                          style: TextStyle(
-                            fontSize: isSmall ? 15 : 17,
-                            height: 1.45,
-                            color: kWhite.withValues(alpha: 0.82),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: isSmall ? 24 : 32),
-                      IntrinsicHeight(
-                        child: Row(
-                          children: [
-                            _Fact(value: '$kTotalStages', label: 'dingana'),
-                            const _FactDivider(),
-                            _Fact(
-                                value: '$totalQuestions',
-                                label: 'fanontaniana'),
-                            const _FactDivider(),
-                            _Fact(
-                                value: '${kQuestionDurationSeconds}s',
-                                label: 'isaky ny iray'),
-                          ],
-                        ),
-                      ),
-                      const Spacer(flex: 3),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: kWhite,
-                            foregroundColor: kDarkRed,
-                            elevation: 0,
-                            padding: EdgeInsets.symmetric(
-                                vertical: isSmall ? 16 : 20),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const QuizScreen(),
-                              ),
-                            );
-                          },
-                          child: Text(
-                            'Manomboka ny Quiz',
-                            style: TextStyle(
-                              fontSize: isSmall ? 16 : 18,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.2,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Center(
-                        child: Text(
-                          'Version 1.0.0',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: kWhite.withValues(alpha: 0.45),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  child: wide ? wideLayout : tallLayout,
                 ),
               ),
             ),
@@ -132,76 +235,39 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// Emblema: diamondra volamena misy ny sary tranobe ao anatiny.
-class _Emblem extends StatelessWidget {
-  const _Emblem();
+/// Petite stèle de chiffres (plaque en parchemin sombre).
+class _Fact extends StatelessWidget {
+  final String value;
+  final String label;
+  final bool compact;
+  const _Fact(
+      {required this.value, required this.label, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 84,
-      height: 84,
-      child: Stack(
-        alignment: Alignment.center,
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: compact ? 6 : 9, horizontal: 4),
+      decoration: BoxDecoration(
+        color: kParchmentDeep.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: kGoldDeep.withValues(alpha: 0.8), width: 1.3),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Transform.rotate(
-            angle: 0.7853981634,
-            child: Container(
-              width: 58,
-              height: 58,
-              decoration: BoxDecoration(
-                border: Border.all(color: kGold, width: 1.5),
-                borderRadius: BorderRadius.circular(6),
-              ),
+          Text(value,
+              style: kDisplay(
+                  size: compact ? 18 : 22, color: kCrimson, height: 1)),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: kDisplay(size: 9, color: kInk, spacing: 1.1),
             ),
           ),
-          Transform.rotate(
-            angle: 0.7853981634,
-            child: Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                color: kWhite,
-                borderRadius: BorderRadius.circular(4),
-              ),
-            ),
-          ),
-          const Icon(Icons.account_balance, size: 26, color: kDarkRed),
         ],
       ),
     );
   }
-}
-
-class _Fact extends StatelessWidget {
-  final String value;
-  final String label;
-  const _Fact({required this.value, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(value, style: kDisplay(size: 24, color: kGold)),
-        const SizedBox(height: 2),
-        Text(
-          label,
-          style: TextStyle(fontSize: 12, color: kWhite.withValues(alpha: 0.7)),
-        ),
-      ],
-    );
-  }
-}
-
-class _FactDivider extends StatelessWidget {
-  const _FactDivider();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: 1,
-        margin: const EdgeInsets.symmetric(horizontal: 18),
-        color: kWhite.withValues(alpha: 0.22),
-      );
 }

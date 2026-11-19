@@ -549,6 +549,523 @@
       ],
       "correctIndex": 0,
       "explanation": "Ny Manjakamiadana, tranobe lehibe indrindra ao amin'ny Rova, dia nodoran'ny afo lehibe tamin'ny 1995, ary namboarina indray taty aoriana."
+    },
+    {
+      "question": "Iza no mpanjaka Merina voalohany nampiditra ny omby sy nanome anarana ny 'omby' tao Imerina?",
+      "choices": [
+        "Ralambo",
+        "Andriamanelo",
+        "Andrianjaka",
+        "Andrianampoinimerina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ralambo dia fantatra teo amin'ny tantara Merina ho mpanjaka nampiditra ny fiompiana omby sy nametraka ny fomba fihinanana hena omby."
+    },
+    {
+      "question": "Inona no anaran'ilay honahona lehibe teo an-tampon'Antananarivo izay nohain'i Andrianjaka mba hamokarana tanimbary?",
+      "choices": [
+        "Betsimitatatra",
+        "Alaotra",
+        "Mandroseza",
+        "Anosy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Andrianjaka no nitarika ny fanajariana sy fanamainana ny honahonan'i Betsimitatatra mba hamokarana vary betsaka ho an'ny mponina."
+    },
+    {
+      "question": "Iza no mpanjaka nampiray ny Imerina tamin'ny faritra manodidina talohan'ny taonjato faha-18?",
+      "choices": [
+        "Andriamasinavalona",
+        "Ralambo",
+        "Andriamanelo",
+        "Radama I"
+      ],
+      "correctIndex": 0,
+      "explanation": "Andriamasinavalona (taonjato faha-17/18) dia nanjaka tao Antananarivo ary nanana anjara toerana lehibe tamin'ny fandaminana ny Imerina."
+    },
+    {
+      "question": "Inona no anaran'ilay trano vato lehibe teo Andafiavaratra an'i Rainilaiarivony?",
+      "choices": [
+        "Lapan'Andafiavaratra",
+        "Manjakamiadana",
+        "Besakana",
+        "Tranovola"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Lapan'Andafiavaratra dia naorina ho an'ny Praiminisitra Rainilaiarivony tamin'ny taonjato faha-19 ary mbola mijoro ho vakoka ara-tantara."
+    },
+    {
+      "question": "Inona no atao hoe 'Fady' ao amin'ny fomba sy kolontsaina Merina?",
+      "choices": [
+        "Fandraran'ny nentin-drazana na finoana",
+        "Karazan-tsakafo nentim-paharazana",
+        "Fitaovam-piadiana fahiny",
+        "Anaram-piadidiana ara-panjakana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Fady dia fitsipika na fandrarana mifototra amin'ny fomban-drazana sy ny finoana, izay heverina fa mety hitera-doza raha dikaina."
+    },
+    {
+      "question": "Inona no karazana hira sy dihy nentim-paharazana an-tsehatra malaza indrindra any amin'ny faritra Merina?",
+      "choices": [
+        "Hira gasy",
+        "Salegy",
+        "Bekotro",
+        "Tsapiky"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Hira gasy dia zavakanto nentim-paharazana ahitana hira, kabary, dihy ary fitafiana manokana, tena fanta-daza any Imerina."
+    },
+    {
+      "question": "Inona no fitaovam-pitendrena nentim-paharazana malagasy vita amin'ny volotsangana?",
+      "choices": [
+        "Valiha",
+        "Lokanga",
+        "Kabosy",
+        "Amponga"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Valiha dia fitaovam-pitendrena Malagasy vita amin'ny volotsangana misy tadiny, ampiasaina amin'ny mozika nentim-paharazana sy maoderina."
+    },
+    {
+      "question": "Inona no hevitry ny hoe 'Tsodrano' eo amin'ny fiarahamonina Merina?",
+      "choices": [
+        "Firariantsoa sy fitahiana avy amin'ny ray aman-dreny na zoky",
+        "Fampitandremana ara-dalàna",
+        "Fomba fanasaziana ny meloka",
+        "Fividianana tany"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Tsodrano dia firariantsoa sy fitahiana atolotry ny ray aman-dreny na olon-dehibe rehefa misy zava-dehibe toy ny fanambadiana na dia lavitra."
+    },
+    {
+      "question": "Inona no antsoina hoe 'Tody' ao amin'ny finoana nentim-paharazana Malagasy?",
+      "choices": [
+        "Valin'ny ratsy atao amin'ny tena na ny taranaka",
+        "Fomba fanaovana kabary",
+        "Karazana lamba landy",
+        "Anarana faritra ao Imerina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Tody dia finoana fa miverina amin'ny mpanao ny ratsy nataony tamin'ny hafa, na eo amin'ny tenany na eo amin'ny taranany."
+    },
+    {
+      "question": "Inona no anaran'ny lamba vita amin'ny landy, ampiasaina amin'ny famonosana razana sy ny famadihana?",
+      "choices": [
+        "Lambamena",
+        "Lamba arindrano",
+        "Lamba hoany",
+        "Salaka"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Lambamena dia lamba vita amin'ny landy (matetika mena na misy soritra) ampiasaina amin'ny fombam-pirazanana toy ny famadihana."
+    },
+    {
+      "question": "Iza no mpanjaka nanorina ny lapa voalohany atao hoe 'Besakana' tao amin'ny Rova Antananarivo?",
+      "choices": [
+        "Andrianjaka",
+        "Ranavalona II",
+        "Radama II",
+        "Rainilaiarivony"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Besakana dia trano lehibe naorin'i Andrianjaka teo amin'ny Rova rehefa namindra ny renivohitra ho eny Antananarivo izy."
+    },
+    {
+      "question": "Inona no anaran'ilay fomba fanambadiana nentim-paharazana ahitana ny fampitsofan-drano sy ny fanolorana vodiondry?",
+      "choices": [
+        "Vodiondry",
+        "Fandroana",
+        "Alam-padina",
+        "Tsaboraha"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Vodiondry dia dingana lehibe amin'ny fanambadiana nentim-paharazana, ahitana kabary sy fanolorana fanomezana ho an'ny ray aman-drenin'ny ampakarina."
+    },
+    {
+      "question": "Inona no zava-maniry nampiasaina nanamboarana lamba sarobidy teo amin'ny Merina fahiny?",
+      "choices": [
+        "Landy",
+        "Sisal",
+        "Rofia",
+        "Kafe"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny fiompiana biby landy sy ny fanenomana lamba landy dia anisan'ny asa tanana nampiavaka ny faritra Merina."
+    },
+    {
+      "question": "Inona no anaran'ilay vohitra masina eo avaratr'Antananarivo, malaza amin'ny fasana mpanjaka sy ny manda vato?",
+      "choices": [
+        "Ambohimanga",
+        "Ambohidratrimo",
+        "Ilafy",
+        "Alasora"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ambohimanga Rova dia malaza amin'ny vavahady vato, ny manda, ary ny fasana sy trano fonenan'ireo mpanjaka Merina."
+    },
+    {
+      "question": "Inona no anaran'ny mpanjaka vavy izay nanjaka taorian'i Rasoherina tamin'ny 1868?",
+      "choices": [
+        "Ranavalona II",
+        "Ranavalona I",
+        "Ranavalona III",
+        "Rasoherina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ranavalona II no nandimby an-dRasoherina tamin'ny 1868 ary nanjaka hatramin'ny nahafatesany tamin'ny 1883."
+    },
+    {
+      "question": "Inona no niovan'ny anaran'ny Fanjakana Merina tamin'ny fitondran'i Radama I sy ireo mpandimby azy?",
+      "choices": [
+        "Fanjakan'i Madagasikara",
+        "Repoblika Malagasy",
+        "Fanjakana Betsileo",
+        "Fanjakana Sakalava"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rehefa nanitatra ny faritra nofeheziny teo amin'ny nosy i Radama I, dia nampiasaina ny anarana hoe Mpanjakan'i Madagasikara."
+    },
+    {
+      "question": "Inona no fitaovam-piadiana nampiasain'ny Merina talohan'ny nampidirana ny basy betsaka?",
+      "choices": [
+        "Lefona sy ampinga",
+        "Tafondro sy bala",
+        "Basy lava sy sabatra maoderina",
+        "Bomba sy grenady"
+      ],
+      "correctIndex": 0,
+      "explanation": "Talohan'ny fifandraisana betsaka tamin'ny Eoropeana sy ny fampiasana basy, dia ny lefona sy ny ampinga no fitaovam-piadiana mahazatra."
+    },
+    {
+      "question": "Inona no anaran'ny fombam-pandevenana sy fikarakarana fasana vato lehibe mahazatra any Imerina?",
+      "choices": [
+        "Fasana Malagasy (fasam-bato)",
+        "Doy",
+        "Kibory",
+        "Helo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Any Imerina, dia matetika vita amin'ny vato na simenitra ny fasana, misy efitra ambanin'ny tany ametrahana ny razana."
+    },
+    {
+      "question": "Inona no atao hoe 'Zanahary' amin'ny finoana nentim-paharazana Malagasy?",
+      "choices": [
+        "Andriamanitra Mpamorona / Hery fara tampony",
+        "Anarana foko iray",
+        "Karazana lamba",
+        "Karazan-tsakafo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Zanahary (miaraka amin'ny Andriananahary) dia manondro ilay Hery fara tampony na Mpamorona ao amin'ny finoana Malagasy."
+    },
+    {
+      "question": "Inona no fomba fanaovana veloma na fanajana ny zoky sy ny ray aman-dreny eo amin'ny Merina?",
+      "choices": [
+        "Fiarahabana amim-panajana sy fanolorana tanana na fiankohofana araka ny fomba",
+        "Fandrarahana rano amin'ny tarehy",
+        "Fanaovana lamba mainty isan'andro",
+        "Fihirana hira gasy foana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny fanajana ny zoky zokiolona sy ny ray aman-dreny dia tena zava-dehibe eo amin'ny kolontsaina Merina, hita amin'ny teny sy fihetsika."
+    },
+    {
+      "question": "Iza no mpanjaka nanao ny fanavaozana ara-dalàna malaza antsoina hoe 'Lalàna 305 andininy' tamin'ny 1881?",
+      "choices": [
+        "Ranavalona II sy Rainilaiarivony",
+        "Andrianampoinimerina",
+        "Radama I",
+        "Ranavalona I"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Fehezan-dalàna 305 andininy dia navoaka tamin'ny 1881 tamin'ny fitondran'i Ranavalona II sy ny Praiminisitra Rainilaiarivony."
+    },
+    {
+      "question": "Inona no antsoina hoe 'Rova' eo amin'ny toerana misy ny mpanjaka?",
+      "choices": [
+        "Toerana voaro sy fonenan'ny mpanjaka",
+        "Tsena isan-kerinandro",
+        "Farihy fantsakana rano",
+        "Tanimbary lehibe"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Rova dia faritra voafaritra tsara sy voaro tsara teny an-tampon'ny havoana, toeram-ponenan'ny mpanjaka."
+    },
+    {
+      "question": "Inona no anaran'ilay vohitra masina atsimon'Antananarivo, toerana nanombohan'Andriamanelo ny fanjakany?",
+      "choices": [
+        "Alasora",
+        "Ambohimanga",
+        "Ambohidratrimo",
+        "Namehana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alasora no toerana nanombohan'Andriamanelo nanorina ny fanjakany, ary anisan'ny Vohitra Roa Ambin'ny Folo."
+    },
+    {
+      "question": "Inona no fiantraikan'ny fampidirana ny fivavahana Kristiana tamin'ny 1869 teo amin'ny fiarahamonina Merina?",
+      "choices": [
+        "Niova ny fomba fivavahana ofisialy ary nitombo ny sekoly sy fiangonana",
+        "Nofoanana tanteraka ny fiteny Malagasy",
+        "Najanona ny fambolena vary",
+        "Nandao ny nosy avokoa ny mponina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Taorian'ny 1869, dia lasa fivavaham-panjakana ny Kristianisma, ka nitombo ny fananganana fiangonana sy sekoly tany amin'ny faritra maro."
+    },
+    {
+      "question": "Inona no anaran'ilay fomba fitsarana na fanadinana fahiny teo amin'ny Malagasy nentim-paharazana?",
+      "choices": [
+        "Tangena",
+        "Kabary",
+        "Vakodrazana",
+        "Fandroana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Tangena dia zava-maniry misy poizina nampiasaina tamin'ny fitsapana na fitsarana nentim-paharazana taloha mba hahitana ny marina na ny diso."
+    },
+    {
+      "question": "Inona no anaran'ny faritra ara-jeografia eto Madagasikara izay fonenan'ny Merina?",
+      "choices": [
+        "Imerina (Faritra Afovoany / Analamanga sy manodidina)",
+        "Menabe",
+        "Anosy",
+        "Diana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Imerina no faritra niavian'ny Merina, ao amin'ny Faritra Afovoany eto Madagasikara, manodidina an'Antananarivo."
+    },
+    {
+      "question": "Inona no fitaovana nampiasaina teo amin'ny fomba fanorenana trano nentim-paharazana Merina taloha?",
+      "choices": [
+        "Tany mena (vovoka tany / tany dilatra) sy hazo ary bozaka",
+        "Fitaratra sy vy tsy mety tafarina ihany",
+        "Sementa maoderina tamin'ny taonjato faha-15",
+        "Plastika"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny trano nentim-paharazana Merina dia matetika vita amin'ny tany, hazo, ary bozaka, miaraka amin'ny endrika manokana araka ny fomban-drazana."
+    },
+    {
+      "question": "Inona no toerana misy ny varavarana sy ny zoro masina ao amin'ny trano nentim-paharazana Merina?",
+      "choices": [
+        "Ny varavarana dia any Andrefana ary ny zoro avaratra-atsinanana no masina",
+        "Ny varavarana dia any Atsinanana ary ny zoro atsimo-andrefana no masina",
+        "Tsy misy zoro masina ny trano Merina",
+        "Any ambanin'ny tany avokoa ny varavarana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Araka ny fomban-drazana Merina, ny varavaran'ny trano dia matetika any Andrefana, ary ny zoro avaratra-atsinanana (zoro firarazana) no heverina ho masina."
+    },
+    {
+      "question": "Inona no lanjalanjain'ny 'Kabary am-panambadiana' eo amin'ny kolontsaina Merina?",
+      "choices": [
+        "Fampihavanana sy fampifandraisana fianakaviana roa tonta amim-panajana sy ohabolana",
+        "Fizarana tany ara-barotra",
+        "Fampianarana kajy",
+        "Fanofanana miaramila"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny kabary am-panambadiana dia mampiasa ohabolana, hainteny, ary fomba amam-panao mba hampifandraisana ny fianakavian'ny mpivady."
+    },
+    {
+      "question": "Inona no anaran'ilay mpitarika frantsay nitarika ny fanjanahantany sy lasa governora jeneraly voalohany teto Madagasikara?",
+      "choices": [
+        "Joseph Gallieni",
+        "Jean Laborde",
+        "James Hastie",
+        "Robert Farquhar"
+      ],
+      "correctIndex": 0,
+      "explanation": "Joseph Gallieni no lasa governora jeneraly voalohany tany Madagasikara tamin'ny 1896 ary nampihatra ny rafitra fanjanahantany."
+    },
+    {
+      "question": "Inona no anaran'ny mpanjaka nanorina ny lapa sy ny fomba fanao tamin'ny anaran'ny Fanjakana Merina tany amin'ny taonjato faha-17?",
+      "choices": [
+        "Andrianjaka",
+        "Ranavalona III",
+        "Radama II",
+        "Rainilaiarivony"
+      ],
+      "correctIndex": 0,
+      "explanation": "Andrianjaka no nanorina an'Antananarivo ho renivohitra sy nanamafy ny rafitra mpanjaka teo amin'ny vanim-potoanany."
+    },
+    {
+      "question": "Inona no antony lehibe nanovan'i Radama I ny rafitry ny tafika Merina?",
+      "choices": [
+        "Mba hanamafisana ny fiarovana sy hampitomboana ny faritra fehezina",
+        "Mba hanafoanana ny fambolena",
+        "Mba hialana amin'ny nosy Madagasikara",
+        "Mba hampihenana ny isan'ny mponina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nampiofana tafika maharitra sy voalamina i Radama I mba hiarovana ny fanjakana sy hampidirana faritra maro teto Madagasikara."
+    },
+    {
+      "question": "Inona no anaran'ny mpanjakavavy izay nanjaka farany teo amin'ny Fanjakana Merina ary maty tany Alzeria tamin'ny 1917?",
+      "choices": [
+        "Ranavalona III",
+        "Ranavalona I",
+        "Ranavalona II",
+        "Rasoherina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ranavalona III no mpanjakavavy farany tany Madagasikara, nentina sesitany tany Alzeria tamin'ny 1897 ary nodimandry tany tamin'ny 1917."
+    },
+    {
+      "question": "Inona no lanjalanjain'ny 'Fihavanana' eo amin'ny fiainana andavanandro Merina sy Malagasy?",
+      "choices": [
+        "Firaisankina, fifanajana ary fifampitsinjovana eo amin'ny mpiara-monina",
+        "Fifaninana ara-barotra tsy misy fitsipika",
+        "Fandrarana tsy hiresaka amin'ny mpifanolo-bodirindrina",
+        "Fomba fanangonana hetra"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny Fihavanana dia soatoavina fototra mamporisika ny fifankatiavana, ny firaisankina, ary ny fifanampiana eo amin'ny fiarahamonina."
+    },
+    {
+      "question": "Inona no anaran'ny boky masina voalohany nadika sy natonta tamin'ny teny Malagasy teo amin'ny tantara?",
+      "choices": [
+        "Ny Baiboly",
+        "Ny Lalàm-panorenana maoderina",
+        "Ny Rakibolana Frantsay-Malagasy",
+        "Ny Tantara ny Andriana"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny fandikana sy fanontana ny Baiboly tamin'ny teny Malagasy (vita manontolo tamin'ny 1835) dia anisan'ny asa lehibe indrindra teo amin'ny soratra Malagasy."
+    },
+    {
+      "question": "Inona no fomba nentim-paharazana nampiasaina mba hampitana ny tantara sy ny lovantsofina Merina talohan'ny fanoratana betsaka?",
+      "choices": [
+        "Lovantsofina am-bava, kabary, sy ohabolana",
+        "Fampahalalam-baovao nomerika",
+        "Gazety isan'andro",
+        "Kajy ara-bola"
+      ],
+      "correctIndex": 0,
+      "explanation": "Talohan'ny nampielezana ny soratra tamin'ny taonjato faha-19, dia nampitaina am-bava tamin'ny alalan'ny lovantsofina, kabary, ary ohabolana ny tantara sy fomba."
+    },
+    {
+      "question": "Inona no anaran'ny mpanjaka nampiray ny Imerina tamin'ny teny hoe 'Ny ranomasina no valamparihiko'?",
+      "choices": [
+        "Andrianampoinimerina",
+        "Radama I",
+        "Ranavalona I",
+        "Andrianjaka"
+      ],
+      "correctIndex": 0,
+      "explanation": "Andrianampoinimerina no nilaza io teny malaza io ho famantarana ny tanjona hampitambatra ny nosy manontolo eo ambanin'ny fanjakana iray."
+    },
+    {
+      "question": "Inona no anaran'ilay mpanoratra ny fitambarana lovantsofina sy tantara 'Tantaran'ny Andriana eto Madagasikara'?",
+      "choices": [
+        "François Callet",
+        "Jean Laborde",
+        "James Cameron",
+        "Robert Farquhar"
+      ],
+      "correctIndex": 0,
+      "explanation": "François Callet no nanangona sy namoaka ny 'Tantaran'ny Andriana eto Madagasikara', tahirin-kevitra lehibe momba ny tantara sy fomba Merina."
+    },
+    {
+      "question": "Inona no zava-dehibe amin'ny 'Ohabolana' eo amin'ny kolontsaina Merina?",
+      "choices": [
+        "Fitondrana fahendrena, lesona fiainana, ary haingon-teny amin'ny kabary",
+        "Karazana fitaovam-piadiana",
+        "Anarana faritra ao Antananarivo",
+        "Fomba fanamboarana vary"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny ohabolana dia fitenenana fohy feno fahendrena sy anatra, ampiasaina matetika ao amin'ny kabary sy ny resaka andavanandro."
+    },
+    {
+      "question": "Inona no anaran'ilay fomba fitsidihana sy fanajana ny razana na toerana masina any Imerina?",
+      "choices": [
+        "Fanaovana hasina / fitsidihana masina",
+        "Fanaovana tsena",
+        "Fampiharana sazy",
+        "Fivarotana tany"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny fanolorana hasina sy ny fitsidihana toerana na fasana masina dia anisan'ny fomba maneho fanajana ny razana sy ny tantara."
+    },
+    {
+      "question": "Inona no anaran'ny fanjakana na faritra manodidina an'Antananarivo izay ivon'ny kolontsaina sy tantara Merina?",
+      "choices": [
+        "Imerina",
+        "Boina",
+        "Menabe",
+        "Anosy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Imerina no faritra niandohan'ny Fanjakana Merina ary misy an'Antananarivo sy ireo vohitra masina maro."
+    },
+    {
+      "question": "Inona no anaran'ilay fomba fampianarana sy fampitana fahalalana nentim-paharazana momba ny fambolena sy ny fiainana eny ambanivohitra?",
+      "choices": [
+        "Fampitana am-bava sy asa tanana eo amin'ny fianakaviana sy ny fokonolona",
+        "Fianarana amin'ny alalan'ny zanabolana",
+        "Fampiasana solosaina tamin'ny taonjato faha-18",
+        "Fividianana diplaoma avy any ivelany"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nampianarina sy nampitaina tamin'ny alalan'ny fiarahamonina, ny fokonolona, ary ny fianakaviana ny fomba fambolena, asa tanana, ary fitondran-tena."
+    },
+    {
+      "question": "Inona no fiovana lehibe nitranga tamin'ny 1896 teo amin'ny sata politikan'ny Fanjakana Merina?",
+      "choices": [
+        "Very ny fahaleovantena ary lasa zanatany frantsay i Madagasikara",
+        "Nanjary repoblika mahaleo tena i Madagasikara",
+        "Nifindra tany Maorisy ny renivohitra",
+        "Nofoanana ny fiteny Malagasy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tamin'ny taona 1896 dia nambaran'i Frantsa fa zanatany i Madagasikara, ka nifarana ny fahaleovantenan'ny Fanjakana Merina."
+    },
+    {
+      "question": "Inona no anaran'ilay mpanjaka izay nampiasa ny teny hoe 'Aza ny vary aloha no hitsinjovana, fa ny vahoaka' araka ny lovantsofina?",
+      "choices": [
+        "Andrianampoinimerina",
+        "Radama I",
+        "Ranavalona I",
+        "Andrianjaka"
+      ],
+      "correctIndex": 0,
+      "explanation": "Andrianampoinimerina dia malaza tamin'ny kabary sy fitsipika fitantanana manome lanja ny vahoaka, ny filaminana, ary ny firaisankina."
+    },
+    {
+      "question": "Inona no anaran'ny mpanjakavavy nanjaka teo anelanelan'ny 1828 sy 1861 izay fantatra tamin'ny fiarovana ny fomba sy ny fahaleovantena ara-kolontsaina?",
+      "choices": [
+        "Ranavalona I",
+        "Ranavalona II",
+        "Ranavalona III",
+        "Rasoherina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ranavalona I dia nanjaka tamin'ny 1828-1861 ary nampiharany politika niaro ny fomban-drazana sy nametra ny fidiran'ny vahiny."
+    },
+    {
+      "question": "Inona no anaran'ny mpanjaka nandimby an-dRainy Andrianampoinimerina ary nanokatra fifandraisana lehibe tamin'ny Britanika?",
+      "choices": [
+        "Radama I",
+        "Radama II",
+        "Andriamanelo",
+        "Ralambo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Radama I no nandimby an'Andrianampoinimerina ary nanao fifanarahana tamin'ny Britanika momba ny varotra, tafika, ary fanabeazana."
+    },
+    {
+      "question": "Inona no zava-dehibe amin'ny fomba fiarahabana sy fifandraisana eo amin'ny Merina?",
+      "choices": [
+        "Ny fanajana, ny fihavanana, ary ny fampiasana teny voafantina tsara",
+        "Ny tsy firesahana amin'ny vahiny",
+        "Ny fanaovana kabary lava foana na aiza na aiza",
+        "Ny fandrarana ny fianakaviana tsy hihaona"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ny fifandraisana ara-tsosialy eo amin'ny Merina dia miankina betsaka amin'ny fihavanana, ny fanajana ny hafa, ary ny fahaiza-miteny amim-pahendrena."
     }
   ]
 }

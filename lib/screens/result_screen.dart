@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../widgets/merina_backdrop.dart';
+import '../widgets/merina_ui.dart';
 import 'home_screen.dart';
 import 'quiz_screen.dart';
 
@@ -20,141 +21,194 @@ class ResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final isSmall = size.height < 700;
-    final double ringSize = isSmall ? 170 : 210;
+    final Responsive rs = Responsive.of(context);
+    final bool wide = rs.wide;
+    final bool compact = rs.compact;
+    final bool isSmall = rs.size.height < 700;
+    final double ringSize = compact ? 124 : (isSmall ? 150 : 180);
     final double ratio = total == 0 ? 0 : score / total;
+
+    Widget ring() => TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: ratio),
+          duration: const Duration(milliseconds: 1200),
+          curve: Curves.easeOutCubic,
+          builder: (context, v, _) => SizedBox(
+            width: ringSize,
+            height: ringSize,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox.expand(
+                  child: CircularProgressIndicator(
+                    value: 1,
+                    strokeWidth: 12,
+                    color: kGoldDeep.withValues(alpha: 0.25),
+                  ),
+                ),
+                SizedBox.expand(
+                  child: CircularProgressIndicator(
+                    value: v,
+                    strokeWidth: 12,
+                    strokeCap: StrokeCap.round,
+                    color: kCrimson,
+                  ),
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '$score',
+                      style: kDisplay(
+                        size: compact ? 38 : (isSmall ? 50 : 62),
+                        color: kCrimson,
+                        height: 1,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      "AMIN'NY $total",
+                      style: kDisplay(size: 12, color: kInk, spacing: 1.4),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+
+    final Widget messageText = Text(
+      _message,
+      textAlign: wide ? TextAlign.left : TextAlign.center,
+      style: kBody(
+        size: compact ? 20 : (isSmall ? 20 : 23),
+        italic: true,
+        height: 1.2,
+      ),
+    );
+
+    final Widget frame = CarvedFrame(
+      compact: compact,
+      padding: EdgeInsets.fromLTRB(
+          22, compact ? 12 : 18, 22, compact ? 14 : 22),
+      child: wide
+          ? Row(
+              children: [
+                ring(),
+                const SizedBox(width: 22),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (!compact)
+                        const Center(child: ZebuCrest(width: 170)),
+                      const SizedBox(height: 6),
+                      const LambaDivider(),
+                      const SizedBox(height: 8),
+                      messageText,
+                    ],
+                  ),
+                ),
+              ],
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const ZebuCrest(width: 190),
+                const SizedBox(height: 10),
+                ring(),
+                const SizedBox(height: 14),
+                const LambaDivider(),
+                const SizedBox(height: 10),
+                messageText,
+              ],
+            ),
+    );
+
+    final Widget retryBtn = CrimsonButton(
+      label: 'AVERINA INDRAY',
+      leadingIcon: Icons.replay_rounded,
+      showArrow: false,
+      expand: true,
+      onPressed: () {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const QuizScreen()),
+        );
+      },
+    );
+
+    final Widget homeBtn = Material(
+      color: Colors.transparent,
+      child: Ink(
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.28),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+              color: kGoldBright.withValues(alpha: 0.7), width: 1.6),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (_) => const HomeScreen()),
+              (route) => false,
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 13),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  "MIVERINA ANY AM-BOALOHANY",
+                  style: kDisplay(size: 13, color: kGoldBright, spacing: 1),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
 
     return Scaffold(
       body: MerinaBackdrop(
-        topOpacity: 0.78,
-        bottomOpacity: 0.95,
         child: SafeArea(
           child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: size.width > 500 ? 0 : 28,
-                  vertical: 20,
-                ),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: rs.size.width > 1000 ? 0 : (compact ? 14 : 18),
+                vertical: compact ? 8 : 16,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: wide ? 820 : 480),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      'Vitanao ny Quiz!',
-                      textAlign: TextAlign.center,
-                      style: kDisplay(size: isSmall ? 28 : 34),
-                    ),
-                    SizedBox(height: isSmall ? 24 : 36),
-                    // Peratra isa: ny singa afovoany amin'ity efijery ity.
-                    TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: ratio),
-                      duration: const Duration(milliseconds: 1200),
-                      curve: Curves.easeOutCubic,
-                      builder: (context, v, _) => SizedBox(
-                        width: ringSize,
-                        height: ringSize,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            SizedBox.expand(
-                              child: CircularProgressIndicator(
-                                value: v,
-                                strokeWidth: 7,
-                                color: kGold,
-                                backgroundColor: kWhite.withValues(alpha: 0.14),
-                              ),
-                            ),
-                            Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  '$score',
-                                  style: kDisplay(
-                                      size: isSmall ? 56 : 72, height: 1),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  'amin\'ny $total',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: kWhite.withValues(alpha: 0.7),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+                    Center(
+                      child: RibbonBanner(
+                        text: 'VITANAO NY QUIZ!',
+                        compact: compact,
                       ),
                     ),
-                    SizedBox(height: isSmall ? 24 : 36),
-                    Text(
-                      _message,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: isSmall ? 15 : 17,
-                        color: kWhite.withValues(alpha: 0.88),
-                        height: 1.45,
-                      ),
-                    ),
-                    SizedBox(height: isSmall ? 32 : 44),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: kWhite,
-                          foregroundColor: kDarkRed,
-                          elevation: 0,
-                          padding: EdgeInsets.symmetric(
-                              vertical: isSmall ? 15 : 18),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        onPressed: () {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                                builder: (_) => const QuizScreen()),
-                          );
-                        },
-                        child: const Text(
-                          'Averina indray',
-                          style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: kWhite,
-                          side: BorderSide(
-                              color: kWhite.withValues(alpha: 0.5), width: 1.2),
-                          padding: EdgeInsets.symmetric(
-                              vertical: isSmall ? 15 : 18),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        onPressed: () {
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                                builder: (_) => const HomeScreen()),
-                            (route) => false,
-                          );
-                        },
-                        child: const Text(
-                          'Miverina any am-boalohany',
-                          style: TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.w500),
-                        ),
-                      ),
-                    ),
+                    SizedBox(height: compact ? 10 : 18),
+                    frame,
+                    SizedBox(height: compact ? 12 : 22),
+                    if (wide)
+                      Row(
+                        children: [
+                          Expanded(child: retryBtn),
+                          const SizedBox(width: 14),
+                          Expanded(child: homeBtn),
+                        ],
+                      )
+                    else ...[
+                      retryBtn,
+                      const SizedBox(height: 12),
+                      homeBtn,
+                    ],
                   ],
                 ),
               ),

@@ -8,7 +8,7 @@ import '../data/questions_loader.dart';
 import '../main.dart';
 import '../models/question.dart';
 import '../widgets/about_dialog.dart';
-import '../widgets/merina_backdrop.dart';
+import '../widgets/merina_ui.dart';
 import 'result_screen.dart';
 
 /// Fe-potoana (segondra) omena ny mpampiasa isaky ny fanontaniana.
@@ -276,506 +276,293 @@ class _QuizScreenState extends State<QuizScreen> {
     }
   }
 
-  static const Color _okColor = Color(0xFF2E7D4F);
-  static const Color _okBg = Color(0xFFE8F4EC);
-  static const Color _badColor = Color(0xFFB3261E);
-  static const Color _badBg = Color(0xFFFCE9E7);
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final isSmall = size.height < 700;
-
-    // Fond mazava: soratra fotsy amin'ny status bar tsy hita, ka atao maizina.
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
-        statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: kPaper,
-        systemNavigationBarIconBrightness: Brightness.dark,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+        systemNavigationBarColor: kWoodDark,
+        systemNavigationBarIconBrightness: Brightness.light,
       ),
       child: Scaffold(
-        backgroundColor: kPaper,
-        body: FutureBuilder<List<Question>>(
-          future: _questionsFuture,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                child: CircularProgressIndicator(color: kDarkRed),
-              );
-            }
-            if (snapshot.hasError) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    "Nisy olana teo am-pakana ny fanontaniana:\n${snapshot.error}",
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: kDarkRed),
-                  ),
-                ),
-              );
-            }
-
-            final questions = snapshot.data!;
-            if (_stageQuestions.isEmpty) {
-              return const Center(
-                child: CircularProgressIndicator(color: kDarkRed),
-              );
-            }
-            final currentQuestion = _stageQuestions[indexWithinStage];
-            final progress = (indexWithinStage + 1) / _stageQuestions.length;
-            final double sidePad = size.width > 700 ? 0 : 20;
-
-            final Widget quizView = KeyedSubtree(
-              key: const ValueKey('quiz-view'),
-              child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Image.asset(
-                    'assets/images/bg_merina.jpg',
-                    fit: BoxFit.cover,
-                    opacity: const AlwaysStoppedAnimation(0.06),
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  ),
-                ),
-                SafeArea(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 640),
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(sidePad, 8, sidePad, 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            // Card tokana: miverina, dingana, timer, info ary
-                            // progression rehetra eo ambonin'ny fanontaniana.
-                            Container(
-                              padding:
-                                  const EdgeInsets.fromLTRB(6, 6, 6, 14),
-                              decoration: BoxDecoration(
-                                color: kWhite,
-                                borderRadius: BorderRadius.circular(18),
-                                border: Border.all(
-                                  color: kDarkRed.withValues(alpha: 0.10),
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: kDarkRed.withValues(alpha: 0.06),
-                                    blurRadius: 14,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.stretch,
-                                children: [
-                                  _buildHeader(),
-                                  const SizedBox(height: 6),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                    ),
-                                    child: _buildProgress(progress),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: isSmall ? 12 : 16),
-                            Expanded(
-                              child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 280),
-                                switchInCurve: Curves.easeOutCubic,
-                                transitionBuilder: (child, animation) =>
-                                    FadeTransition(
-                                  opacity: animation,
-                                  child: SlideTransition(
-                                    position: Tween<Offset>(
-                                      begin: const Offset(0.04, 0),
-                                      end: Offset.zero,
-                                    ).animate(animation),
-                                    child: child,
-                                  ),
-                                ),
-                                layoutBuilder: (current, previous) => Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    ...previous,
-                                    if (current != null) current,
-                                  ],
-                                ),
-                                child: KeyedSubtree(
-                                  key: ValueKey(_qSerial),
-                                  child: _buildBody(currentQuestion, questions, isSmall),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+        backgroundColor: kWoodDark,
+        body: WoodBackground(
+          child: FutureBuilder<List<Question>>(
+            future: _questionsFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(
+                  child: CircularProgressIndicator(color: kGoldBright),
+                );
+              }
+              if (snapshot.hasError) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      "Nisy olana teo am-pakana ny fanontaniana:\n${snapshot.error}",
+                      textAlign: TextAlign.center,
+                      style: kBody(size: 18, color: kCream),
                     ),
                   ),
-                ),
-              ],
-            ),
-            );
+                );
+              }
 
-            return AnimatedSwitcher(
-              duration: const Duration(milliseconds: 480),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(0.0, 0.08),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
+              final questions = snapshot.data!;
+              if (_stageQuestions.isEmpty) {
+                return const Center(
+                  child: CircularProgressIndicator(color: kGoldBright),
+                );
+              }
+              final currentQuestion = _stageQuestions[indexWithinStage];
+              final Widget quizView = _buildQuizView(currentQuestion, questions);
+
+              return AnimatedSwitcher(
+                duration: const Duration(milliseconds: 480),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0.0, 0.08),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  ),
                 ),
-              ),
-              layoutBuilder: (current, previous) => Stack(
-                fit: StackFit.expand,
-                children: [...previous, if (current != null) current],
-              ),
-              child: _showRetry
-                  ? _RetryStageView(
-                      key: ValueKey('retry-$_qSerial'),
-                      stage: currentStage,
-                      totalStages: _totalStages,
-                      onStart: () => _restartStage(questions),
-                    )
-                  : _showStageIntro
-                      ? _StageIntroView(
-                          key: ValueKey('intro-$_pendingStageStart'),
-                          completedStage: currentStage,
-                          nextStage: currentStage + 1,
-                          totalStages: _totalStages,
-                          score: score,
-                          onDone: () {
-                            if (mounted && _showStageIntro) {
-                              _enterStage(questions, _pendingStageStart);
-                            }
-                          },
-                        )
-                      : quizView,
-            );
-          },
+                layoutBuilder: (current, previous) => Stack(
+                  fit: StackFit.expand,
+                  children: [...previous, if (current != null) current],
+                ),
+                child: _showRetry
+                    ? _RetryStageView(
+                        key: ValueKey('retry-$_qSerial'),
+                        stage: currentStage,
+                        totalStages: _totalStages,
+                        onStart: () => _restartStage(questions),
+                      )
+                    : _showStageIntro
+                        ? _StageIntroView(
+                            key: ValueKey('intro-$_pendingStageStart'),
+                            completedStage: currentStage,
+                            nextStage: currentStage + 1,
+                            totalStages: _totalStages,
+                            score: score,
+                            onDone: () {
+                              if (mounted && _showStageIntro) {
+                                _enterStage(questions, _pendingStageStart);
+                              }
+                            },
+                          )
+                        : quizView,
+              );
+            },
+          ),
         ),
       ),
     );
   }
 
-  // ---------- Header: miverina, dingana, timer, info ----------
-  Widget _buildHeader() {
-    final bool urgent = remainingSeconds <= 10;
-    final Color timerColor = urgent ? _badColor : kDarkRed;
-
-    return Row(
-      children: [
-        IconButton(
-          icon: const Icon(Icons.arrow_back),
-          color: kDarkRed,
-          tooltip: 'Miverina',
-          onPressed: () => Navigator.maybePop(context),
+  // ---------- Mise en page globale (portrait / paysage) ----------
+  Widget _switcher(Widget child, {Key? key}) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 280),
+        switchInCurve: Curves.easeOutCubic,
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.04, 0),
+              end: Offset.zero,
+            ).animate(animation),
+            child: child,
+          ),
         ),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        layoutBuilder: (current, previous) => Stack(
+          fit: StackFit.expand,
+          children: [...previous, if (current != null) current],
+        ),
+        child: KeyedSubtree(key: ValueKey(_qSerial), child: child),
+      );
+
+  Widget _buildQuizView(Question q, List<Question> questions) {
+    final Responsive r = Responsive.of(context);
+    final bool wide = r.wide;
+    final bool compact = r.compact;
+    final bool isSmall = r.size.height < 700;
+    final double sidePad = r.size.width > 1000 ? 24 : (compact ? 10 : 14);
+
+    final Widget content = wide
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'Dingana $currentStage/$_totalStages',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: kInk,
-                ),
-              ),
-              const SizedBox(height: 7),
-              Row(
-                children: List.generate(_totalStages, (i) {
-                  final bool done = i < currentStage - 1;
-                  final bool active = i == currentStage - 1;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 9),
-                    child: Transform.rotate(
-                      angle: math.pi / 4,
-                      child: Container(
-                        width: 9,
-                        height: 9,
-                        decoration: BoxDecoration(
-                          color: active
-                              ? kGold
-                              : (done ? kDarkRed : Colors.transparent),
-                          border: Border.all(
-                            color: (active || done)
-                                ? kDarkRed
-                                : kDarkRed.withValues(alpha: 0.3),
-                            width: 1.2,
-                          ),
-                        ),
+              _buildHeader(compact: compact),
+              SizedBox(height: compact ? 6 : 12),
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      width: compact ? 118 : 156,
+                      child: _buildRail(compact: compact),
+                    ),
+                    SizedBox(width: compact ? 10 : 16),
+                    Expanded(
+                      child: _switcher(
+                        _buildBody(q, questions,
+                            isSmall: isSmall, wide: true, compact: compact),
                       ),
                     ),
-                  );
-                }),
+                    if (r.roomy) ...[
+                      SizedBox(width: compact ? 10 : 16),
+                      SizedBox(
+                        width: compact ? 38 : 54,
+                        child: _buildSideDecor(compact: compact),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ],
-          ),
-        ),
-        SizedBox(
-          width: 44,
-          height: 44,
-          child: Stack(
-            alignment: Alignment.center,
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox.expand(
-                child: CircularProgressIndicator(
-                  value: remainingSeconds / kQuestionDurationSeconds,
-                  strokeWidth: 3,
-                  color: timerColor,
-                  backgroundColor: kDarkRed.withValues(alpha: 0.10),
-                ),
-              ),
-              Text(
-                '$remainingSeconds',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: timerColor,
+              _buildHeader(compact: false),
+              SizedBox(height: isSmall ? 8 : 12),
+              _buildHud(),
+              SizedBox(height: isSmall ? 8 : 12),
+              Expanded(
+                child: _switcher(
+                  _buildBody(q, questions,
+                      isSmall: isSmall, wide: false, compact: false),
                 ),
               ),
             ],
+          );
+
+    return KeyedSubtree(
+      key: const ValueKey('quiz-view'),
+      child: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: wide ? 1100 : 560),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(sidePad, compact ? 4 : 6, sidePad,
+                  compact ? 6 : 12),
+              child: content,
+            ),
           ),
         ),
-        IconButton(
-          icon: const Icon(Icons.info_outline),
-          color: kDarkRed,
+      ),
+    );
+  }
+
+  // ---------- En-tête : retour • bandeau-rouleau • infos ----------
+  Widget _buildHeader({bool compact = false}) {
+    return Row(
+      children: [
+        WoodIconButton(
+          icon: Icons.arrow_back_rounded,
+          tooltip: 'Miverina',
+          size: compact ? 36 : 42,
+          onPressed: () => Navigator.maybePop(context),
+        ),
+        SizedBox(width: compact ? 8 : 10),
+        Expanded(
+          child: RibbonBanner(
+            text: 'DINGANA $currentStage/$_totalStages  \u2022  TANTARA MERINA',
+            fontSize: compact ? 12.5 : 14,
+            compact: compact,
+          ),
+        ),
+        SizedBox(width: compact ? 8 : 10),
+        WoodIconButton(
+          icon: Icons.info_outline_rounded,
           tooltip: 'Momba ny appli',
+          size: compact ? 36 : 42,
           onPressed: () => showMerinaAboutDialog(context),
         ),
       ],
     );
   }
 
-  // ---------- Progression ao anatin'ny dingana ----------
-  Widget _buildProgress(double progress) {
-    return Row(
-      children: [
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween<double>(begin: 0, end: progress),
-              duration: const Duration(milliseconds: 450),
-              curve: Curves.easeOutCubic,
-              builder: (context, v, _) => LinearProgressIndicator(
-                value: v,
-                minHeight: 4,
-                backgroundColor: kDarkRed.withValues(alpha: 0.10),
-                valueColor: const AlwaysStoppedAnimation(kDarkRed),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Text(
-          '${indexWithinStage + 1}/${_stageQuestions.length}',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: kInk.withValues(alpha: 0.6),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ---------- Fanontaniana + safidy + fanazavana ----------
-  Widget _buildBody(Question q, List<Question> questions, bool isSmall) {
+  // ---------- HUD portrait : médaillon chrono • plaques • étapes ----------
+  Widget _buildHud() {
+    final bool urgent = remainingSeconds <= 10;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Fanontaniana: ny singa tsy hay hadino amin'ity efijery ity.
-        ClipRRect(
-          borderRadius: BorderRadius.circular(18),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: LambaPatternPainter(
-                    color: kGold.withValues(alpha: 0.14),
-                    cell: 44,
-                  ),
-                ),
-              ),
-              // width: double.infinity -> tsy tapaka intsony ny card rehefa
-              // fohy ny fanontaniana (ny Stack dia manome constraints "loose"
-              // ho an'ny zanany tsy Positioned, ka nihena ny Container).
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: isSmall ? 18 : 24,
-                ),
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [kDarkRed, kDarkerRed],
-                  ),
-                ),
-                child: Text(
-                  q.questionText,
-                  style: kDisplay(
-                    size: isSmall ? 19 : 22,
-                    weight: FontWeight.w600,
-                    height: 1.35,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(height: isSmall ? 12 : 16),
-        Expanded(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (int i = 0; i < q.choices.length; i++)
-                  _EliminableTile(
-                    // Ny safidy diso rehetra no esorina (ny marina ihany no
-                    // mijanona); mivoaka havia/havanana mifandimby izy ireo.
-                    eliminated: eliminating && i != q.correctIndex,
-                    direction: i.isEven ? -1 : 1,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _buildChoice(q, i, isSmall),
-                    ),
-                  ),
-                if (revealed)
-                  _SlideUpFadeIn(
-                    key: ValueKey('result-$_qSerial'),
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (lastAnswerCorrect == false) _buildFailBanner(),
-                          _buildExplanation(q, isSmall),
-                        ],
-                      ),
-                    ),
-                  ),
-                // Bokotra: miakatra manaraka ny valiny (tsy mijanona any
-                // ambany), kely, ary miseho kelikely aorian'ny valiny.
-                if (revealed)
-                  _SlideUpFadeIn(
-                    key: ValueKey('next-$_qSerial'),
-                    delayMs: 160,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 14, bottom: 8),
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: _buildNextButton(questions, isSmall),
-                      ),
-                    ),
-                  ),
-              ],
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            ClockMedallion(
+              remaining: remainingSeconds,
+              total: kQuestionDurationSeconds,
+              size: 62,
             ),
-          ),
+            const SizedBox(width: 10),
+            InfoPlaque(
+              label: 'CHRONO',
+              value: formatMmSs(remainingSeconds),
+              urgent: urgent,
+            ),
+            const Spacer(),
+            InfoPlaque(
+              label: 'FANONTANIANA',
+              value: '${indexWithinStage + 1} / ${_stageQuestions.length}',
+            ),
+          ],
         ),
+        const SizedBox(height: 10),
+        StageDiamonds(total: _totalStages, current: currentStage),
       ],
     );
   }
 
-  Widget _buildChoice(Question q, int index, bool isSmall) {
-    final bool isCorrect = answered && index == q.correctIndex;
-    final bool isWrong = answered && index == selectedChoice && !isCorrect;
-
-    final Color border = isCorrect
-        ? _okColor
-        : isWrong
-            ? _badColor
-            : kDarkRed.withValues(alpha: 0.14);
-    final Color bg = isCorrect
-        ? _okBg
-        : isWrong
-            ? _badBg
-            : kWhite;
-    final Color badgeFill = isCorrect
-        ? _okColor
-        : isWrong
-            ? _badColor
-            : Colors.transparent;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => _selectAnswer(q, index),
-        borderRadius: BorderRadius.circular(14),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: isSmall ? 12 : 14,
-          ),
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: border,
-              width: (isCorrect || isWrong) ? 1.8 : 1.2,
-            ),
-          ),
-          child: Row(
+  // ---------- Colonne gauche (paysage) : chrono, question, étapes, lamba ----------
+  Widget _buildRail({required bool compact}) {
+    final bool urgent = remainingSeconds <= 10;
+    return LayoutBuilder(
+      builder: (context, c) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: c.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                width: 30,
-                height: 30,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: badgeFill,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: (isCorrect || isWrong)
-                        ? badgeFill
-                        : kDarkRed.withValues(alpha: 0.35),
-                    width: 1.2,
-                  ),
-                ),
-                child: (isCorrect || isWrong)
-                    ? Icon(
-                        isCorrect ? Icons.check : Icons.close,
-                        size: 17,
-                        color: kWhite,
-                      )
-                    : Text(
-                        String.fromCharCode(65 + index),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: kDarkRed,
-                        ),
-                      ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  q.choices[index],
-                  style: TextStyle(
-                    fontSize: isSmall ? 14 : 15,
-                    height: 1.35,
-                    color: kInk,
-                    fontWeight:
-                        isCorrect ? FontWeight.w600 : FontWeight.w400,
-                  ),
+              Center(
+                child: ClockMedallion(
+                  remaining: remainingSeconds,
+                  total: kQuestionDurationSeconds,
+                  size: compact ? 58 : 80,
                 ),
               ),
+              SizedBox(height: compact ? 8 : 12),
+              InfoPlaque(
+                label: 'CHRONO',
+                value: formatMmSs(remainingSeconds),
+                urgent: urgent,
+                compact: compact,
+              ),
+              SizedBox(height: compact ? 6 : 10),
+              InfoPlaque(
+                label: 'FANONTANIANA',
+                value: '${indexWithinStage + 1} / ${_stageQuestions.length}',
+                compact: compact,
+              ),
+              SizedBox(height: compact ? 10 : 16),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child:
+                    StageDiamonds(total: _totalStages, current: currentStage),
+              ),
+              if (!compact) ...[
+                const SizedBox(height: 18),
+                const Center(child: LambaCloth(width: 56, height: 84)),
+              ],
             ],
           ),
         ),
@@ -783,28 +570,211 @@ class _QuizScreenState extends State<QuizScreen> {
     );
   }
 
-  Widget _buildFailBanner() {
+  // ---------- Colonne droite (paysage) : sagaie + bouclier ----------
+  Widget _buildSideDecor({required bool compact}) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, c) => Center(
+              child: RoyalSpear(
+                width: compact ? 22 : 30,
+                height: math.min(c.maxHeight, compact ? 150 : 210),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        MerinaShield(width: compact ? 26 : 36),
+      ],
+    );
+  }
+
+  // ---------- Cadre sculpté : question + choix + explication ----------
+  Widget _buildBody(
+    Question q,
+    List<Question> questions, {
+    required bool isSmall,
+    required bool wide,
+    required bool compact,
+  }) {
+    final double qSize = compact ? 20 : (wide ? 26 : (isSmall ? 22 : 25));
+
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.only(bottom: 6),
+      child: CarvedFrame(
+        compact: compact,
+        padding: EdgeInsets.fromLTRB(
+          compact ? 14 : 18,
+          compact ? 8 : (isSmall ? 12 : 16),
+          compact ? 14 : 18,
+          compact ? 10 : 16,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!compact) ...[
+              Center(child: ZebuCrest(width: wide ? 130 : 150)),
+              const SizedBox(height: 4),
+            ],
+            Text(
+              'FANONTANIANA ${currentIndex + 1}',
+              textAlign: TextAlign.center,
+              style: kDisplay(size: compact ? 11 : 13, color: kCrimson, spacing: 2),
+            ),
+            SizedBox(height: compact ? 2 : 6),
+            const LambaDivider(),
+            SizedBox(height: compact ? 4 : 10),
+            // Le texte s'étire à sa hauteur naturelle : jamais coupé.
+            Text(
+              q.questionText,
+              textAlign: TextAlign.center,
+              style: kBody(
+                size: qSize,
+                weight: FontWeight.w700,
+                color: kDarkRed,
+                height: 1.18,
+              ),
+            ),
+            SizedBox(height: compact ? 8 : (isSmall ? 12 : 16)),
+            if (wide)
+              _buildChoicesWide(q, compact)
+            else
+              for (int i = 0; i < q.choices.length; i++)
+                _EliminableTile(
+                  eliminated: eliminating && i != q.correctIndex,
+                  direction: i.isEven ? -1 : 1,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: _buildChoice(q, i, isSmall),
+                  ),
+                ),
+            if (revealed)
+              _SlideUpFadeIn(
+                key: ValueKey('result-$_qSerial'),
+                child: Padding(
+                  padding: EdgeInsets.only(top: wide ? 10 : 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (lastAnswerCorrect == false) _buildFailBanner(compact),
+                      ParchmentNote(
+                          text: q.explanation, size: compact ? 15.5 : 17.5),
+                    ],
+                  ),
+                ),
+              ),
+            if (revealed)
+              _SlideUpFadeIn(
+                key: ValueKey('next-$_qSerial'),
+                delayMs: 160,
+                child: Padding(
+                  padding: EdgeInsets.only(top: compact ? 10 : 16, bottom: 2),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (!compact) ...[
+                        const MerinaShield(width: 24),
+                        const SizedBox(width: 10),
+                      ],
+                      Expanded(
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                                maxWidth: wide ? 360 : double.infinity),
+                            child: _buildNextButton(questions),
+                          ),
+                        ),
+                      ),
+                      if (!compact) ...[
+                        const SizedBox(width: 10),
+                        const MerinaShield(width: 24),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Paysage : les choix sont en grille 2 colonnes (comme sur l'image).
+  /// Après la réponse, les mauvais glissent dehors puis le bon choix
+  /// s'élargit sur toute la ligne.
+  Widget _buildChoicesWide(Question q, bool compact) {
+    return LayoutBuilder(
+      builder: (context, cons) {
+        const double gap = 10;
+        final double full = cons.maxWidth;
+        final double half = (full - gap) / 2;
+        final int n = q.choices.length;
+        final List<Widget> tiles = [];
+        for (int i = 0; i < n; i++) {
+          final bool isRight = i == q.correctIndex;
+          if (revealed && !isRight) continue; // déjà sortis : on les retire
+          final bool lastOdd = n.isOdd && i == n - 1;
+          final double w =
+              (revealed && isRight) || lastOdd ? full : half;
+          tiles.add(
+            AnimatedContainer(
+              key: ValueKey('choice-$_qSerial-$i'),
+              duration: const Duration(milliseconds: 380),
+              curve: Curves.easeOutCubic,
+              width: w,
+              child: _EliminableTile(
+                eliminated: eliminating && !isRight,
+                direction: i.isEven ? -1 : 1,
+                child: _buildChoice(q, i, compact),
+              ),
+            ),
+          );
+        }
+        return Wrap(spacing: gap, runSpacing: gap, children: tiles);
+      },
+    );
+  }
+
+  Widget _buildChoice(Question q, int index, bool small) {
+    final bool isCorrect = answered && index == q.correctIndex;
+    final bool isWrong = answered && index == selectedChoice && !isCorrect;
+    return ChoicePlaque(
+      letter: '${String.fromCharCode(65 + index)})',
+      text: q.choices[index],
+      small: small,
+      state: isCorrect
+          ? PlaqueState.correct
+          : (isWrong ? PlaqueState.wrong : PlaqueState.normal),
+      onTap: () => _selectAnswer(q, index),
+    );
+  }
+
+  Widget _buildFailBanner(bool compact) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(compact ? 8 : 12),
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: _badBg,
-        borderRadius: BorderRadius.circular(12),
+        color: kBad.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: kBad.withValues(alpha: 0.7), width: 1.3),
       ),
       child: Row(
         children: [
-          const Icon(Icons.replay, size: 18, color: _badColor),
+          const Icon(Icons.replay_rounded, size: 22, color: kBad),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               selectedChoice == null
-                  ? 'Tapitra ny fotoana! Hiverina amin\'ny fiantombohan\'ny dingana $currentStage ianao.'
-                  : 'Diso! Hiverina amin\'ny fiantombohan\'ny dingana $currentStage ianao.',
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: _badColor,
-                height: 1.35,
+                  ? "Tapitra ny fotoana! Hiverina amin'ny fiantombohan'ny dingana $currentStage ianao."
+                  : "Diso! Hiverina amin'ny fiantombohan'ny dingana $currentStage ianao.",
+              style: kBody(
+                size: compact ? 15.5 : 17,
+                weight: FontWeight.w700,
+                color: kBad,
+                height: 1.2,
               ),
             ),
           ),
@@ -813,82 +783,18 @@ class _QuizScreenState extends State<QuizScreen> {
     );
   }
 
-  Widget _buildExplanation(Question q, bool isSmall) {
-    return Container(
-      decoration: BoxDecoration(
-        color: kWhite,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: kDarkRed.withValues(alpha: 0.10)),
-      ),
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              width: 4,
-              decoration: const BoxDecoration(
-                color: kGold,
-                borderRadius: BorderRadius.horizontal(
-                  left: Radius.circular(12),
-                ),
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(
-                  q.explanation,
-                  style: TextStyle(
-                    fontSize: isSmall ? 13 : 14,
-                    color: kInk.withValues(alpha: 0.85),
-                    height: 1.45,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNextButton(List<Question> questions, bool isSmall) {
+  Widget _buildNextButton(List<Question> questions) {
     final bool retry = lastAnswerCorrect == false;
-    return ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: kDarkRed,
-          foregroundColor: kWhite,
-          elevation: 0,
-          minimumSize: const Size(0, 44),
-          padding: EdgeInsets.symmetric(
-            horizontal: 22,
-            vertical: isSmall ? 10 : 12,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-        onPressed: () => _nextQuestion(questions),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (retry) ...[
-              const Icon(Icons.replay_rounded, size: 18),
-              const SizedBox(width: 8),
-            ],
-            Text(
-              retry
-                  ? 'Andramo indray ny dingana'
-                  : (currentIndex < questions.length - 1
-                      ? 'Manaraka'
-                      : 'Hijery ny valiny'),
-              style: TextStyle(
-                fontSize: isSmall ? 14 : 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
+    return CrimsonButton(
+      label: retry
+          ? 'ANDRAMO INDRAY'
+          : (currentIndex < questions.length - 1
+              ? 'MANARAKA'
+              : 'HIJERY NY VALINY'),
+      leadingIcon: retry ? Icons.replay_rounded : null,
+      showArrow: !retry,
+      expand: true,
+      onPressed: () => _nextQuestion(questions),
     );
   }
 }
@@ -998,8 +904,9 @@ class _SlideUpFadeIn extends StatelessWidget {
   }
 }
 
-/// Pejy aseho rehefa diso ny mpampiasa: milaza fa miverina any am-piandohan'ny
-/// dingana, miaraka amin'ny icon mihodina miverina (rewind) sy bokotra "Manomboka".
+
+
+/// Page affichée après une erreur : retour au début de l'étape.
 class _RetryStageView extends StatefulWidget {
   const _RetryStageView({
     super.key,
@@ -1023,7 +930,6 @@ class _RetryStageViewState extends State<_RetryStageView>
     duration: const Duration(milliseconds: 1300),
   )..forward();
 
-  // Peratra mitempo mitroka manodidina ny icon, miverimberina.
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1800),
@@ -1052,159 +958,162 @@ class _RetryStageViewState extends State<_RetryStageView>
 
   @override
   Widget build(BuildContext context) {
+    final Responsive r = Responsive.of(context);
+    final bool wide = r.wide;
+    final bool compact = r.compact;
+    final double disc = compact ? 70 : 90;
+
     final iconAnim = _interval(0.0, 0.55, Curves.elasticOut);
     final spinAnim = _interval(0.0, 0.6, Curves.easeOutCubic);
     final titleAnim = _interval(0.35, 0.7, Curves.easeOutCubic);
     final textAnim = _interval(0.45, 0.8, Curves.easeOutCubic);
     final buttonAnim = _interval(0.65, 1.0, Curves.easeOutCubic);
 
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Image.asset(
-            'assets/images/bg_merina.jpg',
-            fit: BoxFit.cover,
-            opacity: const AlwaysStoppedAnimation(0.06),
-            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-          ),
-        ),
-        SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 28),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // ---- Icon: peratra mitempo + kitapo mihodina miverina ----
-                    SizedBox(
-                      height: 170,
-                      child: Center(
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            AnimatedBuilder(
-                              animation: _pulse,
-                              builder: (context, _) {
-                                final double t = _pulse.value;
-                                return Container(
-                                  width: 96 + 64 * t,
-                                  height: 96 + 64 * t,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: kDarkRed
-                                          .withValues(alpha: 0.28 * (1 - t)),
-                                      width: 2,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                            ScaleTransition(
-                              scale: iconAnim,
-                              child: AnimatedBuilder(
-                                animation: spinAnim,
-                                builder: (context, child) =>
-                                    Transform.rotate(
-                                  // mihodina iray manontolo mivadika (rewind)
-                                  angle: -2 * math.pi * spinAnim.value,
-                                  child: child,
-                                ),
-                                child: Container(
-                                  width: 96,
-                                  height: 96,
-                                  decoration: const BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                      colors: [kDarkRed, kDarkerRed],
-                                    ),
-                                  ),
-                                  child: const Icon(
-                                    Icons.history_rounded,
-                                    size: 52,
-                                    color: kGold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+    final Widget icon = SizedBox(
+      width: wide ? disc + 56 : null,
+      height: compact ? disc + 40 : (disc + 56),
+      child: Center(
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            AnimatedBuilder(
+              animation: _pulse,
+              builder: (context, _) {
+                final double t = _pulse.value;
+                return Container(
+                  width: disc + 56 * t,
+                  height: disc + 56 * t,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: kCrimson.withValues(alpha: 0.35 * (1 - t)),
+                      width: 2,
                     ),
-                    const SizedBox(height: 16),
-                    _slideFade(
-                      titleAnim,
-                      0.25,
-                      Text(
-                        'Miverina any am-piandohana',
-                        textAlign: TextAlign.center,
-                        style: kDisplay(
-                          size: 26,
-                          color: kDarkRed,
-                          weight: FontWeight.w700,
-                          height: 1.2,
-                        ),
-                      ),
+                  ),
+                );
+              },
+            ),
+            ScaleTransition(
+              scale: iconAnim,
+              child: AnimatedBuilder(
+                animation: spinAnim,
+                builder: (context, child) => Transform.rotate(
+                  angle: -2 * math.pi * spinAnim.value,
+                  child: child,
+                ),
+                child: Container(
+                  width: disc,
+                  height: disc,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFFB3262B), Color(0xFF5A0D12)],
                     ),
-                    const SizedBox(height: 12),
-                    _slideFade(
-                      textAnim,
-                      0.25,
-                      Text(
-                        'Diso ny valinao, ka hiverina amin\'ny fanontaniana '
-                        'voalohany amin\'ny dingana ${widget.stage}/${widget.totalStages} '
-                        'ianao. Mivadika ny filaharan\'ny fanontaniana sy ny safidy.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14.5,
-                          height: 1.45,
-                          color: kInk.withValues(alpha: 0.75),
-                        ),
+                    border: Border.all(color: kGoldBright, width: 3),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.45),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
                       ),
-                    ),
-                    const SizedBox(height: 32),
-                    _slideFade(
-                      buttonAnim,
-                      0.6,
-                      ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: kDarkRed,
-                          foregroundColor: kWhite,
-                          elevation: 0,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        onPressed: widget.onStart,
-                        icon: const Icon(Icons.play_arrow_rounded, size: 24),
-                        label: const Text(
-                          'Manomboka',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
+                  child: Icon(
+                    Icons.history_rounded,
+                    size: disc * 0.55,
+                    color: kGoldBright,
+                  ),
                 ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+
+    final Widget textBlock = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _slideFade(
+          titleAnim,
+          0.25,
+          Text(
+            'MIVERINA ANY AM-PIANDOHANA',
+            textAlign: wide ? TextAlign.left : TextAlign.center,
+            style: kDisplay(
+              size: compact ? 17 : 20,
+              color: kCrimson,
+              height: 1.2,
+              spacing: 1.2,
+            ),
+          ),
+        ),
+        SizedBox(height: compact ? 4 : 8),
+        const LambaDivider(),
+        SizedBox(height: compact ? 6 : 10),
+        _slideFade(
+          textAnim,
+          0.25,
+          Text(
+            "Diso ny valinao, ka hiverina amin'ny fanontaniana "
+            "voalohany amin'ny dingana ${widget.stage}/${widget.totalStages} "
+            "ianao. Mivadika ny filaharan'ny fanontaniana sy ny safidy.",
+            textAlign: wide ? TextAlign.left : TextAlign.center,
+            style: kBody(
+                size: compact ? 17 : 19, height: 1.25, italic: true),
+          ),
+        ),
+        SizedBox(height: compact ? 12 : 22),
+        _slideFade(
+          buttonAnim,
+          0.6,
+          CrimsonButton(
+            label: 'MANOMBOKA',
+            leadingIcon: Icons.play_arrow_rounded,
+            showArrow: false,
+            expand: true,
+            onPressed: widget.onStart,
           ),
         ),
       ],
     );
+
+    return SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+              horizontal: compact ? 14 : 18, vertical: compact ? 8 : 16),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: wide ? 760 : 460),
+            child: CarvedFrame(
+              compact: compact,
+              padding: EdgeInsets.all(compact ? 16 : 22),
+              child: wide
+                  ? Row(
+                      children: [
+                        icon,
+                        const SizedBox(width: 18),
+                        Expanded(child: textBlock),
+                      ],
+                    )
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [icon, const SizedBox(height: 8), textBlock],
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
-/// Pejy fohy aseho rehefa vita ny dingana iray: manambara ny dingana manaraka
-/// ary mandeha irery (tsy misy bokotra) rehefa feno ny tsipika ambany.
+/// Page brève affichée à la fin d'une étape : annonce l'étape suivante et
+/// avance seule quand la barre est pleine.
 class _StageIntroView extends StatefulWidget {
   const _StageIntroView({
     super.key,
@@ -1272,10 +1181,10 @@ class _StageIntroViewState extends State<_StageIntroView>
         width: 14,
         height: 14,
         decoration: BoxDecoration(
-          color: next ? kGold : (done ? kDarkRed : Colors.transparent),
+          color: next ? kAmber : (done ? kCrimson : Colors.transparent),
           border: Border.all(
-            color: (done || next) ? kDarkRed : kDarkRed.withValues(alpha: 0.3),
-            width: 1.3,
+            color: (done || next) ? kCrimson : kGoldDeep.withValues(alpha: 0.6),
+            width: 1.5,
           ),
         ),
       ),
@@ -1289,6 +1198,10 @@ class _StageIntroViewState extends State<_StageIntroView>
 
   @override
   Widget build(BuildContext context) {
+    final Responsive r = Responsive.of(context);
+    final bool wide = r.wide;
+    final bool compact = r.compact;
+
     final badge = _iv(0.0, 0.2, Curves.elasticOut);
     final doneText = _iv(0.08, 0.28, Curves.easeOutCubic);
     final dots = _iv(0.22, 0.42, Curves.easeOutCubic);
@@ -1297,116 +1210,131 @@ class _StageIntroViewState extends State<_StageIntroView>
     final title = _iv(0.4, 0.62, Curves.easeOutCubic);
     final sub = _iv(0.52, 0.74, Curves.easeOutCubic);
 
-    return Stack(
+    final double seal = compact ? 60 : 72;
+
+    final Widget sealBlock = Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Positioned.fill(
-          child: Image.asset(
-            'assets/images/bg_merina.jpg',
-            fit: BoxFit.cover,
-            opacity: const AlwaysStoppedAnimation(0.06),
-            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+        ScaleTransition(
+          scale: badge,
+          child: Container(
+            width: seal,
+            height: seal,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: kOk,
+              border: Border.all(color: kGoldBright, width: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.4),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Icon(Icons.check_rounded, size: seal * 0.58, color: kWhite),
           ),
         ),
-        SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 28),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ScaleTransition(
-                      scale: badge,
-                      child: Container(
-                        width: 72,
-                        height: 72,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color(0xFF2E7D4F),
-                        ),
-                        child: const Icon(
-                          Icons.check_rounded,
-                          size: 42,
-                          color: kWhite,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    _slideFade(
-                      doneText,
-                      0.3,
-                      Text(
-                        'Dingana ${widget.completedStage} vita!',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: kInk.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 26),
-                    FadeTransition(
-                      opacity: dots,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          for (int i = 0; i < widget.totalStages; i++)
-                            _diamond(i, pulse),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 26),
-                    _slideFade(
-                      title,
-                      0.3,
-                      Text(
-                        'Dingana ${widget.nextStage}',
-                        textAlign: TextAlign.center,
-                        style: kDisplay(
-                          size: 42,
-                          color: kDarkRed,
-                          weight: FontWeight.w700,
-                          height: 1.1,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    _slideFade(
-                      sub,
-                      0.3,
-                      Text(
-                        'Isa ankehitriny: ${widget.score} \u2022 Vonona ve?',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14.5,
-                          color: kInk.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    // Tsipika mameno mandritra ny fotoana: manondro fa
-                    // mandeha irery ny dingana manaraka.
-                    AnimatedBuilder(
-                      animation: _c,
-                      builder: (context, _) => ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: LinearProgressIndicator(
-                          value: _c.value,
-                          minHeight: 4,
-                          backgroundColor: kDarkRed.withValues(alpha: 0.10),
-                          valueColor: const AlwaysStoppedAnimation(kDarkRed),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+        SizedBox(height: compact ? 8 : 14),
+        _slideFade(
+          doneText,
+          0.3,
+          Text(
+            'DINGANA ${widget.completedStage} VITA!',
+            textAlign: TextAlign.center,
+            style: kDisplay(size: compact ? 12 : 14, color: kInk, spacing: 1.4),
+          ),
+        ),
+      ],
+    );
+
+    final Widget infoBlock = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        FadeTransition(
+          opacity: dots,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (int i = 0; i < widget.totalStages; i++) _diamond(i, pulse),
+            ],
+          ),
+        ),
+        SizedBox(height: compact ? 8 : 18),
+        const LambaDivider(),
+        SizedBox(height: compact ? 8 : 14),
+        _slideFade(
+          title,
+          0.3,
+          Text(
+            'DINGANA ${widget.nextStage}',
+            textAlign: TextAlign.center,
+            style: kDisplay(
+              size: compact ? 28 : 34,
+              color: kCrimson,
+              height: 1.1,
+              spacing: 2,
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        _slideFade(
+          sub,
+          0.3,
+          Text(
+            'Isa ankehitriny: ${widget.score} \u2022 Vonona ve?',
+            textAlign: TextAlign.center,
+            style: kBody(size: compact ? 18 : 20, italic: true),
+          ),
+        ),
+        SizedBox(height: compact ? 12 : 26),
+        AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) => ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: LinearProgressIndicator(
+              value: _c.value,
+              minHeight: 6,
+              backgroundColor: kGoldDeep.withValues(alpha: 0.25),
+              valueColor: const AlwaysStoppedAnimation(kCrimson),
             ),
           ),
         ),
       ],
+    );
+
+    return SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+              horizontal: compact ? 14 : 18, vertical: compact ? 8 : 16),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: wide ? 760 : 460),
+            child: CarvedFrame(
+              compact: compact,
+              padding: EdgeInsets.all(compact ? 16 : 24),
+              child: wide
+                  ? Row(
+                      children: [
+                        SizedBox(width: 150, child: sealBlock),
+                        const SizedBox(width: 16),
+                        Expanded(child: infoBlock),
+                      ],
+                    )
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Center(child: sealBlock),
+                        const SizedBox(height: 18),
+                        infoBlock,
+                      ],
+                    ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

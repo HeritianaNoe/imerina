@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
+import 'merina_ui.dart';
 
-/// Fond iombonana: sary (raha misy), gradient mena maizina ary kilalao
-/// diamondra malefaka mitovy amin'ny lamba akotofahana.
+/// Fond commun : bois sombre sculpté + motif de losanges très discret.
 class MerinaBackdrop extends StatelessWidget {
   final Widget child;
-  final double topOpacity;
+  final double topOpacity; // conservés pour compatibilité
   final double bottomOpacity;
 
   const MerinaBackdrop({
@@ -17,43 +17,20 @@ class MerinaBackdrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // Fototra mena maizina: miseho raha tsy misy ny sary.
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [kDarkRed, kDarkerRed],
+    return WoodBackground(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: LambaPatternPainter(
+                color: kGoldBright.withValues(alpha: 0.05),
+              ),
             ),
           ),
-        ),
-        Image.asset(
-          'assets/images/bg_merina.jpg',
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => const SizedBox.expand(),
-        ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                kDarkRed.withValues(alpha: topOpacity),
-                kDarkerRed.withValues(alpha: bottomOpacity),
-              ],
-            ),
-          ),
-        ),
-        Positioned.fill(
-          child: CustomPaint(
-            painter: LambaPatternPainter(color: kGold.withValues(alpha: 0.10)),
-          ),
-        ),
-        child,
-      ],
+          child,
+        ],
+      ),
     );
   }
 }
