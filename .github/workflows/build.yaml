@@ -62,7 +62,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: android-production-signed-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
 
   build-windows:
     runs-on: windows-latest
@@ -82,6 +83,7 @@ jobs:
         with:
           name: windows-x64-release
           path: windows-x64-release.zip
+          if-no-files-found: error
 
   build-linux:
     runs-on: ubuntu-latest
@@ -102,6 +104,7 @@ jobs:
         with:
           name: linux-x64-release
           path: linux-x64-release.tar.gz
+          if-no-files-found: error
 
   build-macos:
     runs-on: macos-latest
@@ -121,3 +124,4 @@ jobs:
         with:
           name: macos-release
           path: build/macos/macos-release.zip
+          if-no-files-found: error
