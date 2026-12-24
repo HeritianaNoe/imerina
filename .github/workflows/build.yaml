@@ -27,29 +27,27 @@ jobs:
           channel: 'stable'
           cache: true
 
-      # 1. Avadika ho rakitra .jks ny Keystore avy amin'ny Secrets
       - name: Decode Keystore
         run: |
           mkdir -p android/app
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 -d > android/app/upload-keystore.jks
+          ls -lh android/app/upload-keystore.jks
 
-      # 2. Amboarina ny key.properties ao amin'ny lahatahiry android/ (hovakin'ny build.gradle.kts)
       - name: Create key.properties
         run: |
-          echo "storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" > android/key.properties
-          echo "keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}" >> android/key.properties
-          echo "keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}" >> android/key.properties
-          echo "storeFile=upload-keystore.jks" >> android/key.properties
+          cat <<EOF > android/key.properties
+          storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
+          storeFile=upload-keystore.jks
+          EOF
 
-      # 3. Maka ireo packages/dependencies ilaina
       - name: Install dependencies
         run: flutter pub get
 
-      # 4. Manao Build ny Production Signed APK
       - name: Build Signed APK
         run: |
-          flutter build apk --release \
-            --android-skip-build-dependency-validation \
+          flutter build apk --release --android-skip-build-dependency-validation \
             --dart-define=KEYSTORE_FILE=upload-keystore.jks \
             --dart-define=KEYSTORE_PASSWORD=${{ secrets.ANDROID_KEYSTORE_PASSWORD }} \
             --dart-define=KEY_ALIAS=${{ secrets.ANDROID_KEY_ALIAS }} \
@@ -59,7 +57,6 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
-      # 5. Ampidirina ao amin'ny GitHub Artifacts ny APK rehefa vita ny build
       - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -91,7 +88,12 @@ jobs:
       - name: Package Windows ZIP
         shell: pwsh
         run: |
-          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "windows-x64-release.zip" -Force
+          $releaseDir = "build\windows\x64\runner\Release"
+          if (-not (Test-Path $releaseDir)) {
+            Write-Error "Tsy hita ny $releaseDir"
+            exit 1
+          }
+          Compress-Archive -Path "$releaseDir\*" -DestinationPath "windows-x64-release.zip" -Force
 
       - name: Upload Windows Artifact
         uses: actions/upload-artifact@v4
@@ -131,7 +133,12 @@ jobs:
 
       - name: Package Linux tar.gz
         run: |
-          tar -czvf linux-x64-release.tar.gz -C build/linux/x64/release/bundle .
+          BUNDLE_DIR="build/linux/x64/release/bundle"
+          if [ ! -d "$BUNDLE_DIR" ]; then
+            echo "Tsy hita ny $BUNDLE_DIR"
+            exit 1
+          fi
+          tar -czvf linux-x64-release.tar.gz -C "$BUNDLE_DIR" .
 
       - name: Upload Linux Artifact
         uses: actions/upload-artifact@v4
