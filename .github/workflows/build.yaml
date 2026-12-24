@@ -106,8 +106,8 @@ jobs:
           path: Imerina-linux-x64-release.tar.gz
           if-no-files-found: error
 
-  build-macos:
-    runs-on: macos-latest
+  build-macos-arm64:
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -117,11 +117,78 @@ jobs:
       - run: flutter config --enable-macos-desktop
       - run: flutter pub get
       - run: flutter build macos --release
-      - run: |
+      - name: Pack arm64 app
+        run: |
           APP_PATH=$(find build/macos/Build/Products/Release -maxdepth 1 -name "*.app" -print -quit)
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "build/macos/Imerina-macos-release.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "build/macos/Imerina-macos-arm64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Imerina-macos-arm64
+          path: build/macos/Imerina-macos-arm64.zip
+          if-no-files-found: error
+
+  build-macos-x64:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: flutter config --enable-macos-desktop
+      - run: flutter pub get
+      - run: flutter build macos --release
+      - name: Pack x64 app
+        run: |
+          APP_PATH=$(find build/macos/Build/Products/Release -maxdepth 1 -name "*.app" -print -quit)
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "build/macos/Imerina-macos-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Imerina-macos-x64
+          path: build/macos/Imerina-macos-x64.zip
+          if-no-files-found: error
+
+  build-macos-universal:
+    needs: [build-macos-arm64, build-macos-x64]
+    runs-on: macos-14
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Imerina-macos-arm64
+          path: artifacts/arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: Imerina-macos-x64
+          path: artifacts/x64
+      - name: Create Universal .app
+        run: |
+          mkdir -p work/arm64 work/x64 universal
+          ditto -x -k artifacts/arm64/Imerina-macos-arm64.zip work/arm64
+          ditto -x -k artifacts/x64/Imerina-macos-x64.zip work/x64
+
+          APP_ARM=$(find work/arm64 -maxdepth 1 -name "*.app" -print -quit)
+          APP_X64=$(find work/x64 -maxdepth 1 -name "*.app" -print -quit)
+          APP_NAME=$(basename "$APP_ARM")
+          APP_UNI="universal/$APP_NAME"
+
+          cp -R "$APP_ARM" "$APP_UNI"
+
+          while IFS= read -r -d '' bin; do
+            if file "$bin" | grep -q "Mach-O"; then
+              rel="${bin#$APP_ARM/}"
+              x64_bin="$APP_X64/$rel"
+              if [ -f "$x64_bin" ] && file "$x64_bin" | grep -q "Mach-O"; then
+                lipo -create "$bin" "$x64_bin" -output "$APP_UNI/$rel"
+              fi
+            fi
+          done < <(find "$APP_ARM" -type f -print0)
+
+          EXEC_NAME="${APP_NAME%.app}"
+          lipo -info "$APP_UNI/Contents/MacOS/$EXEC_NAME"
+
+          ditto -c -k --sequesterRsrc --keepParent "$APP_UNI" "Imerina-macos-universal.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: Imerina-macos-release
-          path: build/macos/Imerina-macos-release.zip
+          path: Imerina-macos-universal.zip
           if-no-files-found: error
