@@ -61,7 +61,7 @@ jobs:
           GRADLE_OPTS: "-Dorg.gradle.daemon=false"
       - uses: actions/upload-artifact@v4
         with:
-          name: android-production-signed-apk
+          name: Imerina-android-production-signed-apk
           path: build/app/outputs/flutter-apk/*.apk
           if-no-files-found: error
 
@@ -78,11 +78,11 @@ jobs:
       - run: flutter build windows --release
       - shell: pwsh
         run: |
-          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "windows-x64-release.zip" -Force
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "Imerina-windows-x64-release.zip" -Force
       - uses: actions/upload-artifact@v4
         with:
-          name: windows-x64-release
-          path: windows-x64-release.zip
+          name: Imerina-windows-x64-release
+          path: Imerina-windows-x64-release.zip
           if-no-files-found: error
 
   build-linux:
@@ -99,11 +99,11 @@ jobs:
       - run: flutter config --enable-linux-desktop
       - run: flutter pub get
       - run: flutter build linux --release
-      - run: tar -czvf linux-x64-release.tar.gz -C build/linux/x64/release/bundle .
+      - run: tar -czvf Imerina-linux-x64-release.tar.gz -C build/linux/x64/release/bundle .
       - uses: actions/upload-artifact@v4
         with:
-          name: linux-x64-release
-          path: linux-x64-release.tar.gz
+          name: Imerina-linux-x64-release
+          path: Imerina-linux-x64-release.tar.gz
           if-no-files-found: error
 
   build-macos:
@@ -119,9 +119,9 @@ jobs:
       - run: flutter build macos --release
       - run: |
           APP_PATH=$(find build/macos/Build/Products/Release -maxdepth 1 -name "*.app" -print -quit)
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "build/macos/macos-release.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "build/macos/Imerina-macos-release.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: macos-release
-          path: build/macos/macos-release.zip
+          name: Imerina-macos-release
+          path: build/macos/Imerina-macos-release.zip
           if-no-files-found: error
